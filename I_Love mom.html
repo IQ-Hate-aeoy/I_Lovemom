@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>บอกรักถึงแม่</title>
+  <link href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css" rel="stylesheet">
+  <!-- รักแม่ -->
+  <style>
+    body {
+      background: radial-gradient(circle at 10% 10%, #ff80bf33, transparent 60%),
+                  radial-gradient(circle at 90% 20%, #a78bfa33, transparent 50%),
+                  radial-gradient(circle at 50% 90%, #60a5fa33, transparent 50%);
+      overflow: hidden;
+      font-family: 'Arial', sans-serif;
+    }
+    .heart {
+      position: absolute;
+      font-size: 20px;
+      animation: float 10s linear infinite;
+      opacity: 0.5;
+    }
+    @keyframes float {
+      0% { transform: translateY(100vh); opacity: 0; }
+      10% { opacity: 0.7; }
+      100% { transform: translateY(-10vh); opacity: 0; }
+    }
+    .hidden-token{position:absolute;left:-9999px;top:auto;width:1px;height:1px;overflow:hidden}
+  </style>
+</head>
+<body class="flex flex-col items-center justify-center min-h-screen text-center p-6">
+  <h1 class="text-5xl font-extrabold text-pink-500">ถึง แม่ที่รัก</h1>
+  <p class="mt-4 text-lg text-gray-700">ทุกวันมีค่าเพราะมีแม่อยู่เคียงข้าง</p>
+  <p class="mt-1 text-sm text-gray-500">จาก คิว</p>
+
+  <div class="hidden-token" id="รักแม่">รักแม่</div>
+
+  <button onclick="burstHearts()" class="mt-6 bg-pink-500 hover:bg-pink-600 text-white px-6 py-3 rounded-full shadow-lg">กดรับรัก 💖</button>
+
+  <footer class="mt-12 text-xs text-gray-500">© 2025 รักแม่ จากใจ คิว</footer>
+
+  <script>
+    const LOVE_TOKEN = 'รักแม่';
+
+    function createHeart() {
+      const heart = document.createElement('div');
+      heart.className = 'heart';
+      heart.style.left = Math.random() * 100 + 'vw';
+      heart.style.fontSize = 12 + Math.random() * 24 + 'px';
+      heart.textContent = '❤';
+      document.body.appendChild(heart);
+      setTimeout(() => heart.remove(), 10000);
+    }
+    setInterval(createHeart, 600);
+
+    function burstHearts() {
+      for (let i = 0; i < 30; i++) {
+        setTimeout(createHeart, i * 100);
+      }
+      if (window.console) console.log('Burst! token=', LOVE_TOKEN);
+    }
+  </script>
+</body>
+</html>
+
